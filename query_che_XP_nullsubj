@@ -1,0 +1,33 @@
+pattern {
+  V [upos=VERB, VerbForm=Fin];
+
+  % che marking this clause
+  V -[mark]-> CHE;
+  CHE [lemma="che"];
+
+  % clause-level XP (incl. dislocated), non-pronominal
+  V -[obj|iobj|obl|obl:arg|obl:tmod|advmod|ccomp|csubj|advcl|dislocated|discourse|vocative]-> XP;
+  XP [upos=NOUN|PROPN|ADV|ADP|ADJ|INTJ];
+
+  % XP between che and the finite verb
+  CHE << XP;
+  XP << V;
+}
+
+% NEW: if there is an overt preverbal subject, XP must precede it
+% i.e., forbid S << XP (with S being a subject of V)
+without {
+  V -[nsubj|nsubj:pass]-> S;
+  S [upos=NOUN|PROPN|PRON];
+  S << XP;
+}
+
+% exclude XP = "non"
+without {
+  XP [lemma="non"];
+}
+
+% (redundant but harmless given XP UPOS list)
+without {
+  XP [upos=PRON];
+}
